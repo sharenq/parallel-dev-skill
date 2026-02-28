@@ -5,5 +5,20 @@ OpenClaw skill package for parallel multi-project development workflows.
 ## Included
 
 - `parallel-dev/SKILL.md`
-- `parallel-dev/scripts/*` (starter scripts)
 - `parallel-dev/references/registry.schema.md`
+- `parallel-dev/scripts/common.sh`
+- `parallel-dev/scripts/up.sh`
+- `parallel-dev/scripts/down.sh`
+- `parallel-dev/scripts/status.sh`
+- `parallel-dev/scripts/task.sh`
+- `parallel-dev/scripts/batch.sh`
+
+## Runtime defaults
+
+- Registry path: `~/workspace/ops/project-registry.json`
+- State/log path: `~/.parallel-dev/`
+
+Override via env:
+
+- `PARALLEL_DEV_REGISTRY`
+- `PARALLEL_DEV_HOME`
