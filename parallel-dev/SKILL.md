@@ -11,7 +11,7 @@ Use this skill to run and coordinate multiple projects at the same time without 
 
 Keep a registry JSON file (for example `~/workspace/ops/project-registry.json`) with all projects:
 
-- project name
+- project name (or alias, including Chinese names)
 - local path
 - repo URL
 - ports (client/server)
@@ -20,6 +20,8 @@ Keep a registry JSON file (for example `~/workspace/ops/project-registry.json`) 
 - health URL
 
 Do not hardcode per-project settings in scripts.
+
+Support optional alias mapping (`aliases`) from short/human names to canonical project keys.
 
 ## Core workflow
 

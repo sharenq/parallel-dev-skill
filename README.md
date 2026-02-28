@@ -22,3 +22,7 @@ Override via env:
 
 - `PARALLEL_DEV_REGISTRY`
 - `PARALLEL_DEV_HOME`
+
+## Alias support
+
+Registry supports optional `aliases` so you can use short names or Chinese names, e.g. `你畫我猜 -> sketchsprint`.

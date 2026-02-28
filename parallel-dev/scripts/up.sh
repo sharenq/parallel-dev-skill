@@ -3,8 +3,8 @@ set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$DIR/common.sh"
 
-project="${1:-}"
-_require_project "$project"
+project_input="${1:-}"
+project="$(_resolve_project "$project_input")"
 
 path="$(_project_field "$project" path 2>/dev/null || true)"
 [[ -d "$path" ]] || _die "invalid project path: $path"
@@ -63,5 +63,6 @@ open('$state','w').write(json.dumps(state,indent=2))
 PY
 
 echo "[parallel-dev] up: $project"
+[[ "$project_input" != "$project" ]] && echo "- alias: $project_input -> $project"
 echo "- local: http://localhost:${client_port:-unknown}"
 echo "- logs: $LOG_DIR/${project}-*.log"

@@ -12,10 +12,31 @@ mkdir -p "$PROJECT_STATE_DIR" "$TASK_STATE_DIR" "$LOG_DIR"
 
 _die() { echo "[parallel-dev] $*" >&2; exit 1; }
 
-_require_project() {
-  local project="${1:-}"
-  [[ -n "$project" ]] || _die "missing project name"
+_require_registry() {
   [[ -f "$PARALLEL_DEV_REGISTRY" ]] || _die "registry not found: $PARALLEL_DEV_REGISTRY"
+}
+
+_resolve_project() {
+  local input="${1:-}"
+  [[ -n "$input" ]] || _die "missing project name"
+  _require_registry
+
+  python3 - "$PARALLEL_DEV_REGISTRY" "$input" <<'PY'
+import json,sys
+registry_path, raw = sys.argv[1], sys.argv[2]
+with open(registry_path) as f:
+    data = json.load(f)
+projects = data.get('projects', data)
+aliases = data.get('aliases', {})
+if raw in projects:
+    print(raw)
+    raise SystemExit(0)
+key = aliases.get(raw)
+if key and key in projects:
+    print(key)
+    raise SystemExit(0)
+raise SystemExit(2)
+PY
 }
 
 _project_json() {

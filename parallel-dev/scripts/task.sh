@@ -3,11 +3,11 @@ set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$DIR/common.sh"
 
-project="${1:-}"
+project_input="${1:-}"
 shift || true
 task="${*:-}"
-_require_project "$project"
-[[ -n "$task" ]] || _die "usage: task.sh <project> \"<task command>\""
+project="$(_resolve_project "$project_input")"
+[[ -n "$task" ]] || _die "usage: task.sh <project-or-alias> \"<task command>\""
 
 path="$(_project_field "$project" path 2>/dev/null || true)"
 [[ -d "$path" ]] || _die "invalid project path: $path"
@@ -21,4 +21,5 @@ log="$LOG_DIR/task-${project}-${id}.log"
 ) >"$log" 2>&1
 
 echo "[parallel-dev] task done: $project"
+[[ "$project_input" != "$project" ]] && echo "- alias: $project_input -> $project"
 echo "- log: $log"

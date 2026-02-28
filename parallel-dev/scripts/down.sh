@@ -3,8 +3,8 @@ set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$DIR/common.sh"
 
-project="${1:-}"
-_require_project "$project"
+project_input="${1:-}"
+project="$(_resolve_project "$project_input")"
 state="$(_project_state_file "$project")"
 [[ -f "$state" ]] || { echo "[parallel-dev] no running state for $project"; exit 0; }
 
@@ -26,3 +26,4 @@ _stop_pid "$client_pid"
 _stop_pid "$tunnel_pid"
 rm -f "$state"
 echo "[parallel-dev] down: $project"
+[[ "$project_input" != "$project" ]] && echo "- alias: $project_input -> $project"

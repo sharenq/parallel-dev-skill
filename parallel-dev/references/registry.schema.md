@@ -16,6 +16,10 @@
       "tunnel": "cloudflared tunnel --url http://localhost:5173",
       "healthUrl": "http://localhost:8787/health"
     }
+  },
+  "aliases": {
+    "你畫我猜": "sketchsprint",
+    "ss": "sketchsprint"
   }
 }
 ```
